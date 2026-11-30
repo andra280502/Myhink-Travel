@@ -1,0 +1,12 @@
+{
+  "name": "myhink/travel",
+  "description": "Myhink Travel admin reports and PDF export",
+  "type": "project",
+  "require": {
+    "dompdf/dompdf": "^3.1"
+  },
+  "config": {
+    "allow-plugins": {},
+    "sort-packages": true
+  }
+}

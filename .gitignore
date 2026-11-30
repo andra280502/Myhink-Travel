@@ -1,0 +1,7 @@
+vendor/
+laravel/vendor/
+node_modules/
+laravel/node_modules/
+.env
+laravel/.env
+*.log

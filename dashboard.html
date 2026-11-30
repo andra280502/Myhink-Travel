@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Myhink Travel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a href="dashboard.php" class="logo">Myhink Admin</a>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.php" class="active">Dashboard Utama</a></li>
+                <li><a href="categories/categories.php">Kategori &amp; Paket</a></li>
+                <li><a href="categories/categories-entry.php">Tambah Paket (Entry)</a></li>
+                <li><a href="transaction/transaction.php">Pemesanan</a></li>
+                <li><a href="index.php">Lihat Website</a></li>
+                <li style="margin-top: 50px;"><a href="logout.php" style="color: #ef4444; font-weight: 600;">&larr; Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h2>Overview Sistem</h2>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <span style="font-weight: 500;">Admin Myhink</span>
+                    <div style="width: 40px; height: 40px; background: #0ea5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">A</div>
+                </div>
+            </div>
+
+            <!-- Statistic Cards -->
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <h4>Total Pendapatan (POS)</h4>
+                    <h2>Rp 10.450.000</h2>
+                </div>
+                <div class="stat-card">
+                    <h4>Reservasi Aktif</h4>
+                    <h2>4 Transaksi</h2>
+                </div>
+                <div class="stat-card">
+                    <h4>Armada Tersedia</h4>
+                    <h2>6 Kendaraan</h2>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 24px; border-radius: 16px; border: 1px solid #f1f5f9;">
+                <h3 style="margin-bottom: 10px; color: #0f172a;">Panel Dashboard PHP</h3>
+                <p style="color: #64748b;">Halaman ini memiliki versi dinamis PHP dengan Session aktif di <a href="dashboard.php" style="color: #0ea5e9; font-weight: 600;">dashboard.php</a>.</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
