@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Package;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,8 +21,26 @@ class PackageController extends Controller
 
     public function index(): View
     {
-        $packages = Package::with('category')->latest('id')->paginate(10);
+        $packages = Package::with('category')
+            ->when(request('q'), function ($query, $q) {
+                $nameColumn = $this->nameColumn();
+                $query->where(function ($query) use ($q, $nameColumn) {
+                    $query->where($nameColumn, 'like', "%{$q}%")
+                        ->orWhere('description', 'like', "%{$q}%");
+                });
+                if (Schema::hasColumn('packages', 'destination')) {
+                    $query->orWhere('destination', 'like', "%{$q}%");
+                }
+            })
+            ->latest('id')->paginate(10);
         return view('packages.index', compact('packages'));
+    }
+
+    public function exportPdf()
+    {
+        $packages = Package::with('category')->latest('id')->get();
+        $pdf = Pdf::loadView('packages.pdf', compact('packages'))->setPaper('a4', 'portrait');
+        return $pdf->stream('laporan-paket-wisata.pdf');
     }
 
     public function create(): View
