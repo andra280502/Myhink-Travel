@@ -97,7 +97,7 @@ if (isset($_GET['status']) && $_GET['status'] === 'saved' && $flash === '') {
                     <h3 style="color: #0f172a;">Paket Wisata</h3>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <a href="categories-entry.php" class="btn-primary" style="padding: 8px 16px; font-size: 13px;">+ Tambah Paket Baru</a>
-                        <a href="http://localhost:8000/packages" class="btn-primary" style="padding: 8px 16px; font-size: 13px; background:#7c3aed;">Kelola via Laravel</a>
+                        <a href="../packages" class="btn-primary" style="padding: 8px 16px; font-size: 13px; background:#7c3aed;">Kelola via Laravel</a>
                         <a href="../reports/packages-pdf.php" class="btn-primary" style="padding: 8px 16px; font-size: 13px; background:#166534;">Cetak PDF</a>
                     </div>
                 </div>
